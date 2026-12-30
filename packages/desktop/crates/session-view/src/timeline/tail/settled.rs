@@ -4,7 +4,7 @@ use opencode_kit::model::{Message, Part, Transcript};
 use opencode_ui::virtual_key::{with_prefixed_key, with_u64_key};
 use rune::{El, Tx, row, text};
 
-use super::super::parts::{META, reply_meta, settled_hover, sources_of};
+use super::super::parts::{META, reply_finished, reply_meta, settled_hover, sources_of};
 use super::{render_turn_media, turn_footer_info};
 use crate::TimelineHost;
 use crate::focus::FocusExt as _;
@@ -31,13 +31,16 @@ pub(super) fn footer<S: TimelineHost>(
         let chip = sources.filter(|_| shown || leaving).map(|c| crate::sources_chip::chip(s, p, c));
         let turn = s.assistive().then(|| super::super::turn_of::message_turn(t, i));
         let button = copy_button(s, p, &t.session, t.messages[i].id(), shown, turn);
-        let margin = if chip.is_some() { 4.0 } else if label { 0.0 } else { COPY_AT.0 };
+        // Outside the hover-only actions, so it reads down the timeline without a pointer.
+        let finished = reply_finished(s, t, i).filter(|_| shown || leaving)
+            .map(|when| text(when).key("finished").font(META).color(p.faint));
+        let margin = if chip.is_some() { 4.0 } else if label || finished.is_some() { 0.0 } else { COPY_AT.0 };
         let mut content = row().key("actions").h(COPY).gap(4.0).center_y().child(button.ml(margin));
         if shown || leaving {
             let meta = reply_meta(s, t, i);
             if !meta.is_empty() { content = content.child(meta_row(p, meta)); }
         }
-        items = items.children(chip).child(if keep_copy { content } else { crate::style::hover_reveal(content) });
+        items = items.children(finished).children(chip).child(if keep_copy { content } else { crate::style::hover_reveal(content) });
     }
     if let Some(f) = tracks {
         let delay = f.handoff_delay(s.working_state().poll_clock());

@@ -174,6 +174,7 @@ impl TimelineRowCtx {
             code_links_ver: s.code_links_version(session),
             reply_media_ver: s.reply_media_version(session),
             message_footer_ver: s.message_footer_version(),
+            finish_time_now: s.show_finish_time().then(|| s.now_minute_ms()),
         });
         inner::build_row_ctx(
             inner::RowCtxInputs {

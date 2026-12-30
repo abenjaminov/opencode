@@ -83,6 +83,9 @@ pub(crate) const PREFERENCES: &[PreferenceRow] = &[
         .keywords("fold collapse long messages prompts read more")
         .label_static(),
     timeline_switch("settings-show-turn-diffs", "turn-diffs-switch", key!("settings.timeline.row.turnDiffs.title"), key!("settings.timeline.row.turnDiffs.description"), |s| s.turn_diffs, |x, on| x.turn_diffs = on),
+    timeline_switch("settings-show-finish-time", "show-finish-time-switch", key!("rune.settings.timeline.row.finishTime.title"), key!("rune.settings.timeline.row.finishTime.description"), |s| s.show_finish_time, |x, on| x.show_finish_time = on)
+        .keywords("timestamp date time clock completed finished ended when")
+        .label_static(),
     timeline_switch("settings-wrap-code-blocks", "wrap-code-blocks-switch", key!("settings.timeline.row.wrapCodeBlocks.title"), key!("settings.timeline.row.wrapCodeBlocks.description"), |s| s.wrap_code_blocks, |x, on| x.wrap_code_blocks = on)
         .keywords("code wrap lines horizontal scroll")
         .label_static(),

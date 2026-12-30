@@ -188,6 +188,8 @@ pub struct Settings {
     pub wrap_code_blocks: bool,
     /// Preferences › Timeline › Scroll to bottom on submit (Rune's own `scrollToBottomOnSubmit`).
     pub scroll_to_bottom_on_submit: bool,
+    /// Preferences › Timeline › Show finish time (Rune's own `showFinishTime`).
+    pub show_finish_time: bool,
     /// Preferences › Timeline › Open file links in (Rune's own `fileLinks`).
     pub file_links: FileLinks,
     /// Experimental › New navigation (`settings.v3` -> `navigation`, `opencode#67793`).
@@ -261,6 +263,7 @@ impl Default for Settings {
             turn_diffs: false,
             wrap_code_blocks: false,
             scroll_to_bottom_on_submit: true,
+            show_finish_time: false,
             file_links: FileLinks::default(),
             new_navigation: new_navigation::NavigationSettings::default(),
         }
@@ -342,6 +345,7 @@ impl Settings {
         m.insert("showTurnDiffs".into(), json!(self.turn_diffs));
         m.insert("wrapCodeBlocks".into(), json!(self.wrap_code_blocks));
         m.insert("scrollToBottomOnSubmit".into(), json!(self.scroll_to_bottom_on_submit));
+        m.insert("showFinishTime".into(), json!(self.show_finish_time));
         m.insert("fileLinks".into(), json!(self.file_links.name()));
         m.insert("newNavigation".into(), self.new_navigation.to_json());
         Value::Object(m)
@@ -432,6 +436,7 @@ impl Settings {
             turn_diffs: v["showTurnDiffs"].as_bool().unwrap_or(false),
             wrap_code_blocks: v["wrapCodeBlocks"].as_bool().unwrap_or(false),
             scroll_to_bottom_on_submit: v["scrollToBottomOnSubmit"].as_bool().unwrap_or(d.scroll_to_bottom_on_submit),
+            show_finish_time: v["showFinishTime"].as_bool().unwrap_or(false),
             file_links: FileLinks::parse(v["fileLinks"].as_str()),
             new_navigation: new_navigation::NavigationSettings::from_json(&v["newNavigation"]),
         }

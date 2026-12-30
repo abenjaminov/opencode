@@ -502,6 +502,7 @@ mod imp {
             "scrollToBottomOnSubmit".into(),
             st.scroll_to_bottom_on_submit.into(),
         );
+        s.insert("showFinishTime".into(), st.show_finish_time.into());
         s.insert("fileLinks".into(), st.file_links.name().into());
         s.insert("spellcheck".into(), st.spellcheck.into());
         s.insert(

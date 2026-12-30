@@ -329,29 +329,32 @@ pub(super) fn cache_bytes() -> usize {
 pub(super) fn sent_label(id: &str, now: i64) -> Option<String> {
     let ms = opencode_kit::mention::user_created(id)
         .or_else(|| model::user_created(id).filter(|&at| at > 0))?;
+    Some(when_label(ms, now))
+}
+
+/// [`sent_label`]'s words for any moment `ms`, in the same cache.
+pub(super) fn when_label(ms: i64, now: i64) -> String {
     let (at_min, now_min) = (ms.div_euclid(60_000), now.div_euclid(60_000));
     let locale = opencode_i18n::locale().id();
     let use_24h = opencode_i18n::date::uses_24_hour();
-    Some(
-        SENT_CACHE.with_borrow_mut(|(cached_min, cached_locale, map, cached_24h)| {
-            if *cached_min != now_min
-                || *cached_24h != use_24h
-                || cached_locale != locale
-                || (map.len() >= 1024 && !map.contains_key(&at_min))
-            {
-                map.clear();
-                *cached_min = now_min;
-                *cached_24h = use_24h;
-                if cached_locale != locale {
-                    cached_locale.clear();
-                    cached_locale.push_str(locale);
-                }
+    SENT_CACHE.with_borrow_mut(|(cached_min, cached_locale, map, cached_24h)| {
+        if *cached_min != now_min
+            || *cached_24h != use_24h
+            || cached_locale != locale
+            || (map.len() >= 1024 && !map.contains_key(&at_min))
+        {
+            map.clear();
+            *cached_min = now_min;
+            *cached_24h = use_24h;
+            if cached_locale != locale {
+                cached_locale.clear();
+                cached_locale.push_str(locale);
             }
-            map.entry(at_min)
-                .or_insert_with(|| format_sent(ms, now))
-                .clone()
-        }),
-    )
+        }
+        map.entry(at_min)
+            .or_insert_with(|| format_sent(ms, now))
+            .clone()
+    })
 }
 
 fn format_sent(ms: i64, now: i64) -> String {
@@ -487,8 +490,10 @@ pub(super) fn hash_reply_meta(
     facts: &TurnFooterFacts<'_>,
     model_name: Option<String>,
     now_min: Option<i64>,
+    finish_time: bool,
 ) -> u64 {
     let mut h = DefaultHasher::new();
+    finish_time.hash(&mut h);
     facts.narrow.hash(&mut h);
     if let Some(m) = facts.model {
         (true, model_name.unwrap_or_default(), &m.variant).hash(&mut h);

@@ -715,7 +715,13 @@ pub(super) fn reply_meta_stamp<S: TimelineHost>(s: &S, t: &Transcript, message: 
         .duration
         .filter(|&(done, _)| done > 0)
         .map(|_| s.now_minute_ms());
-    ui::hash_reply_meta(&facts, model_name, now_min)
+    ui::hash_reply_meta(&facts, model_name, now_min, s.show_finish_time())
+}
+
+/// When the turn of reply `message` finished, with its day, while Settings asks for it.
+pub(super) fn reply_finished<S: TimelineHost>(s: &S, t: &Transcript, message: usize) -> Option<String> {
+    let (done, _) = s.show_finish_time().then(|| ui::turn_footer_facts(t, message).duration).flatten()?;
+    (done > 0).then(|| ui::when_label(done, s.now_minute_ms()))
 }
 
 pub(super) fn reply_meta<S: TimelineHost>(

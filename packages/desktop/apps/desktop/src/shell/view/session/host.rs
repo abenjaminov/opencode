@@ -206,6 +206,9 @@ impl session_view::TimelineHost for App {
     fn wrap_code_blocks(&self) -> bool {
         self.settings.wrap_code_blocks
     }
+    fn show_finish_time(&self) -> bool {
+        self.settings.show_finish_time
+    }
     fn code_wrap_overrides(&self) -> Option<&std::collections::HashMap<String, bool>> {
         state::code_wrap_overrides(self)
     }

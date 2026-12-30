@@ -186,12 +186,15 @@ pub(super) struct DynamicHashInputs<'a> {
     pub(super) code_links_ver: u64,
     pub(super) reply_media_ver: u64,
     pub(super) message_footer_ver: u64,
+    /// The clock's minute while replies show when they finished: their day word follows it.
+    pub(super) finish_time_now: Option<i64>,
 }
 
 #[inline(never)]
 pub(super) fn hash_dynamic(inp: DynamicHashInputs<'_>) -> u64 {
     let mut h = DefaultHasher::new();
     inp.code_wrap_stamp.hash(&mut h);
+    inp.finish_time_now.hash(&mut h);
     inp.copied_stamp.hash(&mut h);
     (
         crate::diagram::shown_id(),

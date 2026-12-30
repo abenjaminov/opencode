@@ -592,6 +592,8 @@ pub trait TimelineHost: Sized + 'static {
     fn wrap_code_blocks(&self) -> bool {
         false
     }
+    /// Settings › Preferences › Timeline › Show finish time: each reply's footer says when it finished.
+    fn show_finish_time(&self) -> bool { false }
     /// Per-block code-wrap overrides keyed by `"{row_key}:{block_index}"`.
     fn code_wrap_overrides(&self) -> Option<&std::collections::HashMap<String, bool>> {
         None

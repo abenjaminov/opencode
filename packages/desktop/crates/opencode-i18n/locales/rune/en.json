@@ -639,6 +639,8 @@
   "rune.settings.timeline.row.fileLinks.description": "Where clicking a file link in a reply opens it. Right-click for both.",
   "rune.settings.timeline.row.fileLinks.sidePanel": "Side panel",
   "rune.settings.timeline.row.fileLinks.title": "Open file links in",
+  "rune.settings.timeline.row.finishTime.description": "Show the date and time each response finished",
+  "rune.settings.timeline.row.finishTime.title": "Show finish time",
   "rune.settings.timeline.row.scrollToBottomOnSubmit.description": "Jump to the latest message when sending while scrolled up",
   "rune.settings.timeline.row.scrollToBottomOnSubmit.title": "Scroll to bottom on submit",
   "rune.settings.workspaces.active": "Active",
